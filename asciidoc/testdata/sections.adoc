@@ -1,0 +1,46 @@
+= Sections
+:toc:
+:sectnums:
+
+Preamble.
+
+== First
+
+See <<_second>>, <<custom,the custom section>>, <<custom>>,
+xref:_first[the first], <<unknown>> and <<other.adoc#anchor,another document>>.
+
+=== Sub-section
+
+==== Sub-sub-section
+
+[[custom]]
+== Second
+
+[#explicit]
+== Third
+
+[discrete]
+=== A discrete heading
+
+Setext Title
+------------
+
+## Markdown-Style Title
+
+:leveloffset: +1
+
+= Offset Section
+
+:leveloffset!:
+
+[appendix]
+== First Appendix
+
+=== Appendix child
+
+[bibliography]
+== References
+
+* [[[taoup]]] Eric Steven Raymond. _The Art of Unix Programming_.
+
+See <<taoup>>.

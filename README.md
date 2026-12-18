@@ -150,6 +150,27 @@ glow github.com/charmbracelet/glow
 glow https://host.tld/file.md
 ```
 
+### AsciiDoc
+
+Glow also renders [AsciiDoc](https://asciidoc.org) documents, files with an
+`.adoc` or `.asciidoc` extension, in the CLI and in the TUI, which lists them
+along with the Markdown files:
+
+```bash
+glow README.adoc
+```
+
+AsciiDoc's own blocks get their own look: admonitions, sidebars, examples,
+block titles, quotes with their attribution, verses, callouts and footnotes.
+The document header, attributes, conditionals (`ifdef`, `ifndef`, `ifeval`),
+section numbers and the table of contents are supported, like with
+[Asciidoctor](https://asciidoctor.org). The `env-glow` attribute is set, for
+content meant for Glow only.
+
+A local document can include the files of its directory and of its
+subdirectories, as in Asciidoctor's safe mode. Documents read from a URL or
+from stdin can't include files.
+
 ### Word Wrapping
 
 The `-w` flag lets you set a maximum width at which the output will be wrapped:

@@ -1,0 +1,31 @@
+
+  Table 1. A table
+   Name                    | Description             |         Count
+  -------------------------|-------------------------|------------------------
+   Glow                    | Render documents        |           1
+   Spanning two columns    |                         |           2
+   Spanning two rows       | a                       |           3
+                           | b                       |           4
+
+   Implicit                             | Header
+  --------------------------------------|-------------------------------------
+   cell                                 | cell
+
+   • item one    | code          | *emphasis*   | **strong**   | literal
+   • item two    |               |              |              |   text
+
+   Duplicated                           | cell
+   cell                                 |
+
+   a                                    | b
+  --------------------------------------|-------------------------------------
+   1, quoted                            | 2
+
+   x                                    | y
+   1                                    | 2
+
+   a                                    | b
+   **Total**                            | **2**
+
+   An escaped | pipe
+

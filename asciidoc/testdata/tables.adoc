@@ -1,0 +1,52 @@
+.A table
+[cols="1,2,^1",options="header"]
+|===
+|Name |Description |Count
+|Glow |Render documents |1
+2+|Spanning two columns |2
+.2+|Spanning two rows |a |3
+|b |4
+|===
+
+|===
+|Implicit |Header
+
+|cell |cell
+|===
+
+[cols="1a,1m,1e,1s,1l"]
+|===
+|* item one
+* item two
+|code
+|emphasis
+|strong
+|literal
+  text
+|===
+
+[cols="2*"]
+|===
+|Duplicated 2*|cell
+|===
+
+[%header,format=csv]
+,===
+a,b
+"1, quoted",2
+,===
+
+:===
+x:y
+1:2
+:===
+
+[%footer]
+|===
+|a |b
+|Total |2
+|===
+
+|===
+|An escaped \| pipe
+|===

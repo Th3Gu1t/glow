@@ -1,0 +1,133 @@
+NOTE: An admonition paragraph.
+
+TIP: A tip.
+
+[IMPORTANT]
+An admonition style on a paragraph.
+
+[WARNING]
+.Mind the gap
+====
+An admonition block, with a title.
+
+And two paragraphs.
+====
+
+[CAUTION]
+--
+An open block as an admonition.
+--
+
+.A listing
+[source,go]
+----
+fmt.Println("hello") // <1>
+os.Exit(0) <2>
+----
+<1> Prints hello.
+<2> Exits.
+
+[source,ruby]
+----
+puts "auto" # <.>
+----
+<.> Auto-numbered callout.
+
+----
+A listing without language.
+----
+
+....
+literal   block
+....
+
+  An indented literal paragraph
+    keeps its indentation.
+
+[literal]
+A literal paragraph.
+
+[source,python]
+print("a one-line source paragraph")
+
+```js
+console.log("fenced")
+```
+
+[quote, Albert Einstein, Out of My Later Years]
+____
+Life is like riding a bicycle.
+
+To keep your balance you must keep moving.
+____
+
+[verse, Carl Sandburg, Fog]
+____
+The fog comes
+on little cat feet.
+
+It sits looking
+over harbor and city
+____
+
+"A little rebellion now and then is a good thing."
+-- Thomas Jefferson, Papers of Thomas Jefferson
+
+> A Markdown-style quote
+> on two lines.
+
+.Sidebar title
+****
+A sidebar.
+****
+
+[sidebar]
+A sidebar paragraph.
+
+.Example title
+====
+An example.
+====
+
+.Another example
+[example]
+An example paragraph.
+
+[%collapsible]
+====
+Collapsible content.
+====
+
+--
+An open block.
+--
+
+[%hardbreaks]
+Hard breaks
+on every line.
+
+'''
+
+<<<
+
+////
+A comment block.
+////
+
+// A line comment.
+
+[comment]
+A comment paragraph.
+
+++++
+<p>A <b>passthrough</b> block.</p>
+++++
+
+.Architecture
+image::diagram.png[Diagram]
+
+image::https://example.com/remote.png[]
+
+video::dQw4w9WgXcQ[youtube]
+
+audio::podcast.mp3[]

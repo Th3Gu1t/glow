@@ -1,0 +1,98 @@
+
+
+  | Note
+  | An admonition paragraph.
+
+  | Tip
+  | A tip.
+
+  | Important
+  | An admonition style on a paragraph.
+
+  | Warning
+  | Mind the gap
+  | An admonition block, with a title.
+  |
+  | And two paragraphs.
+
+  | Caution
+  | An open block as an admonition.
+
+  A listing
+    fmt.Println("hello") // ①
+    os.Exit(0) ②
+
+  1. Prints hello.
+  2. Exits.
+
+    puts "auto" # ①
+
+  1. Auto-numbered callout.
+
+    A listing without language.
+
+    literal   block
+
+    An indented literal paragraph
+      keeps its indentation.
+
+    A literal paragraph.
+
+    print("a one-line source paragraph")
+
+    console.log("fenced")
+
+  | Life is like riding a bicycle.
+  |
+  | To keep your balance you must keep moving.
+  |
+  | -- Albert Einstein, Out of My Later Years
+
+  | The fog comes
+  | on little cat feet.
+  |
+  | It sits looking
+  | over harbor and city
+  |
+  | -- Carl Sandburg, Fog
+
+  | A little rebellion now and then is a good thing.
+  |
+  | -- Thomas Jefferson, Papers of Thomas Jefferson
+
+  | A Markdown-style quote on two lines.
+
+  : Sidebar title
+  : A sidebar.
+
+  : A sidebar paragraph.
+
+  | Example 1. Example title
+  | An example.
+
+  | Example 2. Another example
+  | An example paragraph.
+
+  | Details
+  | Collapsible content.
+
+  An open block.
+
+  Hard breaks
+  on every line.
+
+  --------
+
+  --------
+
+  A passthrough block.
+
+  Image: ]8;id=2409010367;diagram.pngDiagram]8;; → ]8;id=2409010367;diagram.pngdiagram.png]8;;
+
+  Figure 1. Architecture
+  Image: ]8;id=3197190515;https://example.com/remote.pngremote]8;; → ]8;id=3197190515;https://example.com/remote.pnghttps://example.com/remote.png]8;;
+
+  Video: ]8;id=4255220111;https://www.youtube.com/watch?v=dQw4w9WgXcQhttps://www.youtube.com/watch?v=dQw4w9WgXcQ]8;;
+
+  Audio: ]8;id=3150913835;podcast.mp3podcast.mp3]8;;
+

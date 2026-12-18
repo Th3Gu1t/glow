@@ -12,6 +12,7 @@ import (
 	"charm.land/glamour/v2"
 	"charm.land/glamour/v2/ansi"
 	"charm.land/glamour/v2/styles"
+	"charm.land/glow/v3/asciidoc"
 	"charm.land/lipgloss/v2"
 	"github.com/mitchellh/go-homedir"
 )
@@ -69,6 +70,24 @@ func IsMarkdownFile(filename string) bool {
 	// Has an extension but not markdown
 	// so assume this is a code file.
 	return false
+}
+
+// IsDocumentFile returns whether the filename is a document Glow renders,
+// Markdown or AsciiDoc, rather than a code file.
+func IsDocumentFile(filename string) bool {
+	return IsMarkdownFile(filename) || asciidoc.IsFile(filename)
+}
+
+// RenderDocument renders the content of the document named filename with r:
+// as AsciiDoc if it has an AsciiDoc extension, else as Markdown. path is the
+// path of the document's local file, if it is one, from which AsciiDoc
+// documents can include files.
+func RenderDocument(r *glamour.TermRenderer, filename, path, content string) (string, error) {
+	if !asciidoc.IsFile(filename) {
+		return r.Render(content) //nolint:wrapcheck
+	}
+	doc, source := asciidoc.Parse([]byte(content), asciidoc.Options{Path: path})
+	return r.RenderNode(doc, source) //nolint:wrapcheck
 }
 
 // GlamourStyle returns a glamour.TermRendererOption based on the given style.

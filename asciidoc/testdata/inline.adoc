@@ -1,0 +1,37 @@
+:experimental:
+:product: Glow
+:url-repo: https://github.com/charmbracelet/glow
+
+*Strong* and **un**constrained, _emphasis_ and __un__constrained, `mono` and
+``un``constrained, #highlight#, [.line-through]#struck#, [.role]#role only#,
+^super^script, ~sub~script, E=mc^2^, H~2~O, "`double`" and '`single`' quotes,
+the 80`'s, *_nested_ formatting*.
+
+Not formatted: snake_case_name, 2 * 3 * 4, a*b*c.
+
+Links: {url-repo}[the repository], https://charm.sh, <https://charm.sh/glow>,
+link:docs/index.adoc[the docs], mailto:hello@charm.sh[write to us],
+hello@charm.sh, a URL in parentheses (https://charm.sh).
+
+Macros: kbd:[Ctrl+Shift+N], kbd:[Ctrl++], btn:[Save], menu:File[Save > As],
+stem:[sqrt(4) = 2], icon:heart[], image:icon.png[An icon].
+
+Footnotes: one.footnote:[The first footnote.] Two.footnote:second[The *second*
+footnote.] Again.footnote:second[]
+
+Index: ((visible term)) and (((hidden,term))) indexterm2:[another term].
+
+Replacements: (C) (R) (TM) a -- b, a--b, ... -> => <- <= it's.
+
+Escapes: \*not strong* \_not emphasis_ \{product} \https://charm.sh \**double**.
+
+Passthroughs: +*literal* {product}+, ++also *literal*++, +++<b>raw</b>+++,
+pass:[<i>raw</i> *text*], pass:q[*strong*].
+
+Attributes: {product}, {missing}, {startsb}x{endsb}, a{sp}b, {set:product:Glamour}{product}.
+
+Counters: {counter:n} {counter:n} {counter2:n}{n} {counter:letter:a} {counter:letter}.
+
+Line break +
+here, and
+a soft one.

@@ -1,0 +1,49 @@
+:level: 3
+:backend-name: glow
+
+ifdef::env-glow[Glow sets env-glow.]
+ifdef::env-github[]
+Not shown on Glow.
+endif::[]
+ifndef::env-github[]
+Shown when not on GitHub.
+endif::[]
+ifdef::level,missing[Any of the attributes.]
+ifdef::level+missing[Not all of the attributes.]
+ifeval::[{level} > 2]
+Level is greater than 2.
+endif::[]
+ifeval::["{backend-name}" == "glow"]
+String comparison.
+endif::[]
+ifdef::missing[]
+ifdef::level[]
+Nested in a false conditional.
+endif::[]
+endif::[]
+\ifdef::level[Escaped directive.]
+
+include::include/sub/part.adoc[leveloffset=+1]
+
+== Tags and Lines
+
+include::include/sub/part.adoc[tag=snippet]
+
+[source,go]
+----
+include::include/code.go[tags=main]
+----
+
+include::include/sub/part.adoc[lines=3]
+
+include::include/sub/part.adoc[tags=**;!snippet]
+
+include::../outside.adoc[]
+
+include::include/missing.adoc[]
+
+include::include/missing.adoc[opts=optional]
+
+include::https://example.com/remote.adoc[]
+
+\include::escaped.adoc[]

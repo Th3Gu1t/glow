@@ -603,7 +603,7 @@ func renderContent(m pagerModel, md string, remote, pending bool) tea.Cmd {
 // rendering the current document.
 func remoteImagesEnabled(m pagerModel) bool {
 	return m.common.cfg.LoadRemoteImages && glamourImages(m) &&
-		utils.IsMarkdownFile(m.currentDocument.Note)
+		utils.IsDocumentFile(m.currentDocument.Note)
 }
 
 // loadRemoteImagesCmd renders a document a second time, fetching and
@@ -636,7 +636,7 @@ func glamourRender(m pagerModel, markdown string, loadRemoteImages bool) (string
 		return markdown, nil, nil
 	}
 
-	isCode := !utils.IsMarkdownFile(m.currentDocument.Note)
+	isCode := !utils.IsDocumentFile(m.currentDocument.Note)
 	width := max(0, min(int(m.common.cfg.GlamourMaxWidth), m.viewport.Width())) //nolint:gosec
 	if isCode {
 		width = 0
@@ -700,7 +700,7 @@ func glamourRender(m pagerModel, markdown string, loadRemoteImages bool) (string
 		markdown = utils.WrapCodeBlock(markdown, filepath.Ext(m.currentDocument.Note))
 	}
 
-	out, err := r.Render(markdown)
+	out, err := utils.RenderDocument(r, m.currentDocument.Note, m.currentDocument.localPath, markdown)
 	if err != nil {
 		return "", nil, fmt.Errorf("error rendering markdown: %w", err)
 	}

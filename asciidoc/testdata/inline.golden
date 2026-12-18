@@ -1,0 +1,37 @@
+
+  **Strong** and **un**constrained, *emphasis* and *un*constrained, mono and
+  unconstrained, highlight, ~~struck~~, role only, ˢᵘᵖᵉʳscript, _subscript,
+  E=mc², H₂O, “double” and ‘single’ quotes, the 80’s, **nested****
+  formatting**.
+
+  Not formatted: snake_case_name, 2 * 3 * 4, a*b*c.
+
+  Links: ]8;id=3288660806;https://github.com/charmbracelet/glowthe repository]8;; ]8;id=3288660806;https://github.com/charmbracelet/glowhttps://github.com/charmbracelet/glow]8;;,
+  ]8;id=2239008578;https://charm.shhttps://charm.sh]8;;, ]8;id=2368442306;https://charm.sh/glowhttps://charm.sh/glow]8;;, ]8;id=4001057334;docs/index.adocthe docs]8;; ]8;id=4001057334;docs/index.adocdocs/index.adoc]8;;, ]8;id=3090103535;mailto:hello@charm.shwrite to]8;;
+  ]8;id=3090103535;mailto:hello@charm.shus]8;; ]8;id=3090103535;mailto:hello@charm.shmailto:hello@charm.sh]8;;, ]8;id=3090103535;mailto:hello@charm.shhello@charm.sh]8;;, a URL in parentheses
+  (]8;id=2239008578;https://charm.shhttps://charm.sh]8;;).
+
+  Macros: [Ctrl]+[Shift]+[N], [Ctrl]+[+], [**Save**], **File › Save › As**,
+  sqrt(4) = 2, [heart], Image: ]8;id=570421;icon.pngAn icon]8;; → ]8;id=570421;icon.pngicon.png]8;;.
+
+  Footnotes: one.[1] Two.[2] Again.[2]
+
+  Index: visible term and  another term.
+
+  Replacements: © ® ™ a — b, a—b, … → ⇒ ← ⇐ it’s.
+
+  Escapes: *not strong* _not emphasis_ {product} https://charm.sh **double**.
+
+  Passthroughs: *literal* {product}, also *literal*, raw, raw *text*,
+  **strong**.
+
+  Attributes: Glow, {missing}, [x], a b, Glamour.
+
+  Counters: 1 2 3 a b.
+
+  Line break
+  here, and a soft one.
+
+  [1] The first footnote.
+  [2] The **second** footnote.
+

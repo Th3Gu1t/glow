@@ -35,7 +35,7 @@ var (
 	// CommitSHA as provided by goreleaser.
 	CommitSHA = ""
 
-	readmeNames      = []string{"README.md", "README", "Readme.md", "Readme", "readme.md", "readme"}
+	readmeNames      = []string{"README.md", "README", "Readme.md", "Readme", "readme.md", "readme", "README.adoc", "Readme.adoc", "readme.adoc"}
 	configFile       string
 	pager            bool
 	tui              bool
@@ -307,7 +307,7 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 		baseURL = utils.FileBaseURL(src.URL)
 	}
 
-	isCode := !utils.IsMarkdownFile(src.URL)
+	isCode := !utils.IsDocumentFile(src.URL)
 
 	// Only the direct output mode can display graphics protocol sequences:
 	// external pagers redraw text themselves and the TUI detects graphics
@@ -350,7 +350,12 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 		content = utils.WrapCodeBlock(string(b), ext)
 	}
 
-	out, err := r.Render(content)
+	// Local AsciiDoc documents can include the files of their directory.
+	localPath := ""
+	if !isURL(src.URL) {
+		localPath = src.URL
+	}
+	out, err := utils.RenderDocument(r, src.URL, localPath, content)
 	if err != nil {
 		return fmt.Errorf("unable to render markdown: %w", err)
 	}

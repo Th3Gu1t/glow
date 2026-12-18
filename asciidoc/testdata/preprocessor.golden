@@ -1,0 +1,33 @@
+
+  Glow sets env-glow. Shown when not on GitHub. Any of the attributes. Level
+  is greater than 2. String comparison. ifdef::level[Escaped directive.]
+
+  ## Included Part
+
+  Included text.
+
+  Tagged line one. Tagged line two. Untagged line.
+
+  ## Tags and Lines
+
+  Tagged line one. Tagged line two.
+
+    func main() {}
+
+  Included text.
+
+  # Included Part
+
+  Included text.
+
+  Untagged line.
+
+  Unresolved directive in preprocessor.adoc - include::../outside.adoc[]
+
+  Unresolved directive in preprocessor.adoc - include::include/missing.adoc[]
+
+  Unresolved directive in preprocessor.adoc -
+  include::]8;id=2524144475;https://example.com/remote.adochttps://example.com/remote.adoc]8;;
+
+  include::escaped.adoc[]
+

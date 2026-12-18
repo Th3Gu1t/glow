@@ -1,0 +1,7 @@
+= Glow Meets AsciiDoc
+Jane Doe <jane@example.com>; John Smith
+v1.2, 2026-12-18: First draft
+:product: Glow
+
+The document by {author} ({email}), {authorcount} authors, version {revnumber}
+of {revdate}: {doctitle}.

@@ -1,0 +1,9 @@
+= Included Part
+
+Included text.
+
+// tag::snippet[]
+Tagged line one.
+Tagged line two.
+// end::snippet[]
+Untagged line.

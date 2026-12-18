@@ -23,6 +23,7 @@ const (
 
 var markdownExtensions = []string{
 	"*.md", "*.mdown", "*.mkdn", "*.mkd", "*.markdown",
+	"*.adoc", "*.asciidoc",
 }
 
 // NewProgram returns a new Tea program. The returned cleanup function
