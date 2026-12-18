@@ -22,7 +22,7 @@
 
   Escapes: *not strong* _not emphasis_ {product} https://charm.sh **double**.
 
-  Passthroughs: *literal* {product}, also *literal*, raw, raw *text*,
+  Passthroughs: *literal* {product}, also *literal*, **raw**, *raw* *text*,
   **strong**.
 
   Attributes: Glow, {missing}, [x], a b, Glamour.

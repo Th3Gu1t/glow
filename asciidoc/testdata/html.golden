@@ -1,0 +1,41 @@
+
+  Inline HTML: **bold**, *italic*, code, [Ctrl]+[C], marked, x², H₂O,
+  ~~deleted~~, “quoted”, ]8;id=2239008578;https://charm.sha link]8;; ]8;id=2239008578;https://charm.shhttps://charm.sh]8;;, line
+  break.
+
+  ## A heading
+
+  A paragraph with **strong** and *emphasized* text, spread over lines.
+
+  • One
+  • Two
+      b. Nested b
+      c. Nested c
+
+
+  | A quote.
+
+    preformatted
+      text
+
+  Term
+  * Definition
+
+
+  --------
+
+  An HTML table
+  |------------------------|------------------------|------------------------|
+  | A                      | B                      | C                      |
+  |------------------------|------------------------|------------------------|
+  | Two columns                                     | Two rows               |
+  |------------------------|------------------------|                        |
+  | 1                      | 2                      |                        |
+  |------------------------|------------------------|------------------------|
+
+  Image: ]8;id=2481454715;logo.pngLogo]8;; → ]8;id=2481454715;logo.pnglogo.png]8;;
+
+  Text in a div.
+
+  A **pass** paragraph.
+

@@ -23,7 +23,7 @@ type inliner struct {
 	hardbreaks bool
 	// passes are the passthroughs extracted from the text, which are
 	// rendered as they are.
-	passes []string
+	passes []passthrough
 	// noMacro is the position at which no macro is recognized, right after
 	// a backslash.
 	noMacro int
@@ -54,7 +54,6 @@ var (
 	passRx = regexp.MustCompile(`(?s)(\\?)(?:\+\+\+(.+?)\+\+\+|\+\+(.+?)\+\+|\$\$(.+?)\$\$|pass:([a-z,]*)\[((?:\\\]|[^\]])*)\])`)
 	// singlePassRx matches a +constrained+ passthrough.
 	singlePassRx = regexp.MustCompile(`(?s)(^|[^\w;:\\"'` + "`" + `}])(\\?)\+(\S|\S.*?\S)\+(?:$|[^\w])`)
-	tagRx        = regexp.MustCompile(`<[^>]+>`)
 )
 
 // extractPassthroughs replaces the passthroughs of s by placeholders.
@@ -69,8 +68,7 @@ func (in *inliner) extractPassthroughs(s string) string {
 		}
 		switch {
 		case g[2] != "":
-			// Raw HTML, which a terminal can't render: its text only.
-			return in.pass(tagRx.ReplaceAllString(g[2], ""))
+			return in.passHTML(g[2])
 		case g[3] != "":
 			return in.pass(g[3])
 		case g[4] != "":
@@ -81,7 +79,7 @@ func (in *inliner) extractPassthroughs(s string) string {
 			// Formatting applies: only the macro goes.
 			return content
 		}
-		return in.pass(tagRx.ReplaceAllString(content, ""))
+		return in.passHTML(content)
 	})
 	// Constrained passthroughs can be next to each other: replace until
 	// there is none left.
@@ -102,10 +100,30 @@ func (in *inliner) extractPassthroughs(s string) string {
 	}
 }
 
-// pass returns the placeholder of a passthrough of content.
+// pass returns the placeholder of a passthrough of text.
 func (in *inliner) pass(content string) string {
-	in.passes = append(in.passes, content)
+	in.passes = append(in.passes, passthrough{content: content})
 	return passMark + strconv.Itoa(len(in.passes)-1) + passMark
+}
+
+// passHTML returns the placeholder of a passthrough of HTML.
+func (in *inliner) passHTML(content string) string {
+	in.passes = append(in.passes, passthrough{content: content, html: true})
+	return passMark + strconv.Itoa(len(in.passes)-1) + passMark
+}
+
+// passAt returns the passthrough of the placeholder at the start of s, and
+// the length of the placeholder.
+func (in *inliner) passAt(s string) (passthrough, int, bool) {
+	end := strings.Index(s[1:], passMark)
+	if !strings.HasPrefix(s, passMark) || end < 0 {
+		return passthrough{}, 0, false
+	}
+	n, err := strconv.Atoi(s[1 : 1+end])
+	if err != nil || n >= len(in.passes) {
+		return passthrough{}, 0, false
+	}
+	return in.passes[n], end + 2, true
 }
 
 // unpass replaces the placeholders of s by the passthroughs' content.
@@ -125,12 +143,26 @@ func (in *inliner) unpass(s string) string {
 		}
 		b.WriteString(s[:start])
 		if n, err := strconv.Atoi(s[start+1 : start+1+end]); err == nil && n < len(in.passes) {
-			b.WriteString(in.passes[n])
+			pass := in.passes[n]
+			if pass.html {
+				// Where only text goes, such as in code: the HTML's text.
+				for _, node := range parseHTML(pass.content) {
+					b.WriteString(htmlText(node))
+				}
+			} else {
+				b.WriteString(pass.content)
+			}
 		}
 		s = s[start+1+end+1:]
 	}
 	b.WriteString(s)
 	return strings.ReplaceAll(b.String(), "\x01", "+")
+}
+
+// A passthrough is content rendered as it is: text, or HTML.
+type passthrough struct {
+	content string
+	html    bool
 }
 
 // textBuffer collects inline nodes and the text between them.
@@ -199,10 +231,13 @@ func (in *inliner) parse(s string) []ast.Node {
 			i++
 			continue
 		case c == passMark[0]:
-			end := strings.Index(s[i+1:], passMark)
-			if end >= 0 {
-				t.addLiteral(s[i : i+end+2])
-				i += end + 2
+			if pass, n, ok := in.passAt(s[i:]); ok {
+				if pass.html {
+					t.add(in.p.htmlInlines(pass.content)...)
+				} else {
+					t.addLiteral(s[i : i+n])
+				}
+				i += n
 				continue
 			}
 		case c == '\\' && i+1 < len(s):

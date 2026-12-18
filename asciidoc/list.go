@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"strings"
 
+	gast "charm.land/glamour/v2/ast"
 	"github.com/yuin/goldmark/ast"
 	astext "github.com/yuin/goldmark/extension/ast"
 )
@@ -65,6 +66,9 @@ func parseMarker(line string) marker {
 			mk.number, _ = strconv.Atoi(strings.TrimSuffix(s, "."))
 		case strings.HasSuffix(s, ")"):
 			mk.key = "oi"
+			if s[0] >= 'A' && s[0] <= 'Z' {
+				mk.key = "oI"
+			}
 			mk.number = romanValue(strings.TrimSuffix(s, ")"))
 		case s[0] >= 'a' && s[0] <= 'z':
 			mk.key = "oa"
@@ -85,6 +89,45 @@ func parseMarker(line string) marker {
 		return marker{kind: dlistKind, key: "d" + m[2], text: m[1], description: m[3]}
 	}
 	return marker{}
+}
+
+// numberings are the numberings of ordered lists, by block style.
+var numberings = map[string]gast.Numbering{
+	"arabic":     gast.NumberingDecimal,
+	"decimal":    gast.NumberingDecimalLeadingZero,
+	"loweralpha": gast.NumberingLowerAlpha,
+	"upperalpha": gast.NumberingUpperAlpha,
+	"lowerroman": gast.NumberingLowerRoman,
+	"upperroman": gast.NumberingUpperRoman,
+	"lowergreek": gast.NumberingLowerGreek,
+}
+
+// numbering returns the numbering of an ordered list: the one its style
+// names, or the one of its marker. Lists marked with dots are numbered
+// according to their depth, as in Asciidoctor: 1, a, i, A, I.
+func numbering(key, style string) gast.Numbering {
+	if n, ok := numberings[style]; ok {
+		return n
+	}
+	switch key {
+	case "oa":
+		return gast.NumberingLowerAlpha
+	case "oA":
+		return gast.NumberingUpperAlpha
+	case "oi":
+		return gast.NumberingLowerRoman
+	case "oI":
+		return gast.NumberingUpperRoman
+	case "o..":
+		return gast.NumberingLowerAlpha
+	case "o...":
+		return gast.NumberingLowerRoman
+	case "o....":
+		return gast.NumberingUpperAlpha
+	case "o.....":
+		return gast.NumberingUpperRoman
+	}
+	return gast.NumberingDecimal
 }
 
 func romanValue(s string) int {
@@ -132,6 +175,7 @@ func (p *parser) list(r *lineReader, parent ast.Node, attrs *attrList, ancestors
 		if s := atoiOr(attrs.named["start"], 0); s > 0 {
 			l.Start = s
 		}
+		gast.SetNumbering(l, numbering(first.key, style))
 		list = l
 	}
 	parent.AppendChild(parent, list)

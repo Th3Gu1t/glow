@@ -6,8 +6,10 @@ import (
 	"strconv"
 	"strings"
 
+	gast "charm.land/glamour/v2/ast"
 	"github.com/yuin/goldmark/ast"
 	astext "github.com/yuin/goldmark/extension/ast"
+	"golang.org/x/net/html"
 )
 
 // Formats of tables with separated values.
@@ -34,6 +36,8 @@ type cell struct {
 	repeat int
 	// covered reports whether the cell is a slot of another's span.
 	covered bool
+	// html is the element of a cell of an HTML table.
+	html *html.Node
 }
 
 var (
@@ -133,6 +137,12 @@ func (p *parser) table(parent ast.Node, open string, lines []string, attrs *attr
 			tc := astext.NewTableCell()
 			tc.Alignment = aligns[j]
 			if !c.covered {
+				if c.rowspan > 1 || c.colspan > 1 {
+					gast.SetCellSpan(tc, c.rowspan, c.colspan)
+				}
+				if c.align != astext.AlignNone && c.align != aligns[j] {
+					gast.SetCellAlignment(tc, c.align)
+				}
 				style := c.style
 				if style == 0 {
 					style = cols[j].style
@@ -153,10 +163,41 @@ func (p *parser) table(parent ast.Node, open string, lines []string, attrs *attr
 		}
 	}
 
+	gast.SetTableBorders(t, p.frame(attrs), p.grid(attrs))
+
 	if title != "" {
 		parent.AppendChild(parent, p.blockTitle(p.caption(tableStyle), title))
 	}
 	parent.AppendChild(parent, t)
+}
+
+// frame returns the border around a table: its frame attribute, or the
+// document's table-frame attribute, "all" by default as in Asciidoctor.
+func (p *parser) frame(attrs *attrList) gast.Frame {
+	switch firstNonEmpty(attrs.named["frame"], p.attrs.getOr("table-frame", "all")) {
+	case "ends", "topbot":
+		return gast.FrameEnds
+	case "sides":
+		return gast.FrameSides
+	case "none":
+		return gast.FrameNone
+	}
+	return gast.FrameAll
+}
+
+// grid returns the border between the cells of a table: its grid
+// attribute, or the document's table-grid attribute, "all" by default as in
+// Asciidoctor.
+func (p *parser) grid(attrs *attrList) gast.Grid {
+	switch firstNonEmpty(attrs.named["grid"], p.attrs.getOr("table-grid", "all")) {
+	case "rows":
+		return gast.GridRows
+	case "cols":
+		return gast.GridCols
+	case "none":
+		return gast.GridNone
+	}
+	return gast.GridAll
 }
 
 // psvCells returns the cells of a table whose cells are prefixed by a
@@ -217,7 +258,7 @@ func splitCellSpec(segment string) (spec, content string) {
 
 // newCell returns a cell of the given specification.
 func newCell(spec string) cell {
-	c := cell{colspan: 1, rowspan: 1, repeat: 1}
+	c := cell{colspan: 1, rowspan: 1, repeat: 1, align: astext.AlignNone}
 	m := cellSpecRx.FindStringSubmatch(spec)
 	if spec == "" || m == nil {
 		return c
@@ -283,19 +324,18 @@ func recordCells(records [][]string, cols []column) ([]cell, []column) {
 			cols = make([]column, len(rec))
 		}
 		for _, f := range rec {
-			cells = append(cells, cell{content: strings.TrimSpace(f), colspan: 1, rowspan: 1})
+			cells = append(cells, cell{content: strings.TrimSpace(f), colspan: 1, rowspan: 1, align: astext.AlignNone})
 		}
 		// A short record fills the rest of its row with empty cells.
 		for j := len(rec); j < len(cols); j++ {
-			cells = append(cells, cell{colspan: 1, rowspan: 1})
+			cells = append(cells, cell{colspan: 1, rowspan: 1, align: astext.AlignNone})
 		}
 	}
 	return cells, cols
 }
 
 // layout places cells in rows of n columns. A cell spanning several columns
-// or rows keeps its content in its first slot, and leaves the others empty:
-// glamour's tables have no spans.
+// or rows takes its first slot, and covers the others.
 func layout(cells []cell, n int) [][]cell {
 	var rows [][]cell
 	// spans are the remaining rows of the cells spanning rows, by column.

@@ -162,6 +162,10 @@ glow README.adoc
 
 AsciiDoc's own blocks get their own look: admonitions, sidebars, examples,
 block titles, quotes with their attribution, verses, callouts and footnotes.
+Tables have their borders (`frame` and `grid`) and their cells spanning rows
+and columns, and ordered lists their numbering, with letters or roman
+numerals. The HTML of passthroughs is rendered with what a terminal can show:
+formatted text, links, lists, tables and the like.
 The document header, attributes, conditionals (`ifdef`, `ifndef`, `ifeval`),
 section numbers and the table of contents are supported, like with
 [Asciidoctor](https://asciidoctor.org). The `env-glow` attribute is set, for

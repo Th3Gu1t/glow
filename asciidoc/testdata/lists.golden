@@ -17,7 +17,7 @@
 
   1. First
   2. Second
-      1. Nested ordered
+      a. Nested ordered
   3. Third
 
   4. Fourth
@@ -25,6 +25,27 @@
 
   3. Three
   4. Four
+
+  1. Level one
+      a. Level two
+          i. Level three
+              A. Level four
+                  I. Level five
+
+
+
+
+
+  b. Lower alpha from b
+  c. Next
+
+  I. Upper roman
+  II. Next
+
+  α. Alpha
+  β. Beta
+
+  01. Leading zero
 
   CPU
   * The brain.

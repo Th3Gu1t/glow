@@ -37,6 +37,35 @@ attached code
 
 //-
 
+. Level one
+.. Level two
+... Level three
+.... Level four
+..... Level five
+
+//-
+
+b. Lower alpha from b
+c. Next
+
+//-
+
+I) Upper roman
+II) Next
+
+//-
+
+[lowergreek]
+. Alpha
+. Beta
+
+//-
+
+[decimal]
+. Leading zero
+
+//-
+
 CPU:: The brain.
 RAM::
   Short-term memory.

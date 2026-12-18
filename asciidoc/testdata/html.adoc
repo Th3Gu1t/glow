@@ -1,0 +1,35 @@
+Inline HTML: +++<b>bold</b>, <i>italic</i>, <code>code</code>, <kbd>Ctrl+C</kbd>,
+<mark>marked</mark>, x<sup>2</sup>, H<sub>2</sub>O, <del>deleted</del>,
+<q>quoted</q>, <a href="https://charm.sh">a link</a>, line<br>break+++.
+
+++++
+<h2>A heading</h2>
+<p>A paragraph with <strong>strong</strong> and <em>emphasized</em> text,
+   spread   over lines.</p>
+<ul>
+  <li>One</li>
+  <li>Two
+    <ol type="a" start="2">
+      <li>Nested b</li>
+      <li>Nested c</li>
+    </ol>
+  </li>
+</ul>
+<blockquote><p>A quote.</p></blockquote>
+<pre>preformatted
+  text</pre>
+<dl><dt>Term</dt><dd>Definition</dd></dl>
+<hr>
+<table>
+  <caption>An HTML table</caption>
+  <tr><th>A</th><th>B</th><th>C</th></tr>
+  <tr><td colspan="2">Two columns</td><td rowspan="2">Two rows</td></tr>
+  <tr><td>1</td><td>2</td></tr>
+</table>
+<img src="logo.png" alt="Logo">
+<script>alert("dropped")</script>
+<div>Text in a div.</div>
+++++
+
+[pass]
+<p>A <b>pass</b> paragraph.</p>

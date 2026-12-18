@@ -50,3 +50,26 @@ x:y
 |===
 |An escaped \| pipe
 |===
+
+[frame=ends,grid=rows]
+|===
+|Frame ends |Grid rows
+|a |b
+|===
+
+[frame=none,grid=none]
+|===
+|No frame |No grid
+|a |b
+|===
+
+:table-frame: sides
+:table-grid: cols
+
+|===
+|Document-wide |sides and cols
+|===
+
+|===
+|Left by default ^|Centered on its own >|Right on its own
+|===

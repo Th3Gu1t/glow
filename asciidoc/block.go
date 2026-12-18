@@ -509,9 +509,7 @@ func (p *parser) paragraph(r *lineReader, parent ast.Node, ctx blockCtx, attrs *
 		parent.AppendChild(parent, c)
 		return
 	case passStyle:
-		para := ast.NewParagraph()
-		para.AppendChild(para, p.text(tagRx.ReplaceAllString(text, "")))
-		parent.AppendChild(parent, para)
+		p.htmlBlocks(parent, p.passSubs(text, attrs))
 		return
 	case commentStyle:
 		return
@@ -756,14 +754,8 @@ func (p *parser) delimitedBlock(r *lineReader, parent ast.Node, kind string, att
 			parent.AppendChild(parent, p.codeBlock(lines, "", false, attrs))
 			return
 		}
-		// Raw content, such as HTML, which a terminal can't render: its
-		// text.
-		text := strings.TrimSpace(tagRx.ReplaceAllString(strings.Join(lines, "\n"), ""))
-		if text != "" {
-			para := ast.NewParagraph()
-			para.AppendChild(para, p.text(strings.Join(strings.Fields(text), " ")))
-			parent.AppendChild(parent, para)
-		}
+		// Raw content, usually HTML.
+		p.htmlBlocks(parent, p.passSubs(strings.Join(lines, "\n"), attrs))
 	case exampleStyle:
 		c := p.container(exampleStyle, attrs, title)
 		p.parseBlocks(p.reader(lines), c, blockCtx{})
@@ -792,6 +784,16 @@ func (p *parser) delimitedBlock(r *lineReader, parent ast.Node, kind string, att
 	case tableStyle:
 		p.table(parent, open, lines, attrs, title)
 	}
+}
+
+// passSubs applies to the content of a passthrough the substitutions its
+// subs attribute asks for: attribute references only, as formatting is
+// HTML's.
+func (p *parser) passSubs(text string, attrs *attrList) string {
+	if subs := attrs.named["subs"]; strings.Contains(subs, "attributes") || strings.Contains(subs, "normal") {
+		return p.attrs.substitute(text)
+	}
+	return text
 }
 
 // stanzas splits the lines of a verse at its blank lines.
